@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Departments - SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Manage Departments</h1>
+            <p>View and register government departments.</p>
+        </div>
+
+        <a href="/admin/dashboard" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <h2>Add New Department</h2>
+
+        <form method="POST" action="/admin/manage-departments/add">
+
+            <input
+                type="hidden"
+                name="token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="form-group">
+
+                <label for="departmentName">Department Name</label>
+
+                <input
+                    type="text"
+                    id="departmentName"
+                    name="name"
+                    maxlength="150"
+                    required
+                    placeholder="Example: Water Supply Department"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="departmentDescription">Description</label>
+
+                <textarea
+                    id="departmentDescription"
+                    name="description"
+                    rows="3"
+                    placeholder="Enter department responsibilities..."
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Department
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="dashboard-section">
+
+        <h2>Registered Departments</h2>
+
+        {% if departments %}
+
+        <div class="table-responsive">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for department in departments %}
+
+                    <tr>
+                        <td>#{{ department.id }}</td>
+
+                        <td>{{ department.name }}</td>
+
+                        <td>
+                            {{ department.description|default("Not provided", true) }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No departments have been registered yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

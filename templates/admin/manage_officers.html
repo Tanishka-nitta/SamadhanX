@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Officers - SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Manage Officers</h1>
+            <p>View the officers registered on the SAMADHANX platform.</p>
+        </div>
+
+        <a href="/admin/dashboard" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if officers %}
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Officer ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for officer in officers %}
+
+                <tr>
+
+                    <td>#{{ officer.id }}</td>
+
+                    <td>{{ officer.name }}</td>
+
+                    <td>{{ officer.email }}</td>
+
+                    <td>{{ officer.phone|default("Not provided", true) }}</td>
+
+                    <td>{{ officer.role }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No officers registered</h3>
+        <p>Registered officer accounts will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

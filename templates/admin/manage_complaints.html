@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Complaints - SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Manage Complaints</h1>
+            <p>View complaints and assign them to the appropriate department and officer.</p>
+        </div>
+
+        <a href="/admin/dashboard" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="form-group">
+        <label for="adminComplaintSearch">Search complaints</label>
+        <input
+            type="search"
+            id="adminComplaintSearch"
+            placeholder="Search by ID, title, location or status..."
+        >
+    </div>
+
+    {% if complaints %}
+
+    <div class="table-responsive">
+
+        <table class="data-table" id="adminComplaintsTable">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Complaint</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Assignment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for complaint in complaints %}
+
+                <tr>
+
+                    <td>#{{ complaint.id }}</td>
+
+                    <td>
+                        <strong>{{ complaint.title }}</strong>
+                        <br>
+                        <small>{{ complaint.category|default("Unclassified", true) }}</small>
+                    </td>
+
+                    <td>{{ complaint.location }}</td>
+
+                    <td>
+                        {{ complaint.status|replace("_", " ")|title }}
+                    </td>
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="/admin/complaint/{{ complaint.id }}/assign"
+                            class="assignment-form"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="token"
+                                value="{{ csrf_token }}"
+                            >
+
+                            <select name="department_id" required>
+                                <option value="">Select Department</option>
+
+                                {% for department in departments %}
+
+                                <option
+                                    value="{{ department.id }}"
+                                    {% if complaint.department_id == department.id %}selected{% endif %}
+                                >
+                                    {{ department.name }}
+                                </option>
+
+                                {% endfor %}
+                            </select>
+
+                            <select name="officer_id" required>
+                                <option value="">Select Officer</option>
+
+                                {% for officer in officers %}
+
+                                <option
+                                    value="{{ officer.id }}"
+                                    {% if complaint.assigned_officer_id == officer.id %}selected{% endif %}
+                                >
+                                    {{ officer.name }}
+                                </option>
+
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit" class="btn btn-primary">
+                                Assign
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No complaints found</h3>
+        <p>Citizen complaints will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
