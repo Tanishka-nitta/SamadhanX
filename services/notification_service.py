@@ -8,7 +8,7 @@ from models.complaint_history import ComplaintHistory
 
 
 # ============================================================
-# NOTIFICATION FUNCTIONS
+# 1. CREATE NOTIFICATION
 # ============================================================
 
 def create_notification(
@@ -19,10 +19,6 @@ def create_notification(
     complaint_id: int = None,
     notification_type: str = "general"
 ):
-    """
-    Create a notification for a user.
-    """
-
     if not user_id:
         raise ValueError("User ID is required.")
 
@@ -49,14 +45,16 @@ def create_notification(
     return notification
 
 
+# ============================================================
+# 2. GET USER NOTIFICATIONS
+# ============================================================
+
 def get_user_notifications(
     db: Session,
     user_id: int,
     limit: int = 50
 ):
-    """
-    Get the latest notifications for a particular user.
-    """
+    limit = max(1, min(limit, 100))
 
     return (
         db.query(Notification)
@@ -67,14 +65,14 @@ def get_user_notifications(
     )
 
 
+# ============================================================
+# 3. GET UNREAD NOTIFICATION COUNT
+# ============================================================
+
 def get_unread_notification_count(
     db: Session,
     user_id: int
 ):
-    """
-    Return the number of unread notifications.
-    """
-
     return (
         db.query(Notification)
         .filter(
@@ -85,16 +83,15 @@ def get_unread_notification_count(
     )
 
 
+# ============================================================
+# 4. MARK ONE NOTIFICATION AS READ
+# ============================================================
+
 def mark_notification_as_read(
     db: Session,
     notification_id: int,
     user_id: int
 ):
-    """
-    Mark a notification as read.
-    A user can only update their own notification.
-    """
-
     notification = (
         db.query(Notification)
         .filter(
@@ -115,14 +112,14 @@ def mark_notification_as_read(
     return notification
 
 
+# ============================================================
+# 5. MARK ALL NOTIFICATIONS AS READ
+# ============================================================
+
 def mark_all_notifications_as_read(
     db: Session,
     user_id: int
 ):
-    """
-    Mark all notifications belonging to a user as read.
-    """
-
     db.query(Notification).filter(
         Notification.user_id == user_id,
         Notification.is_read == False
@@ -137,31 +134,27 @@ def mark_all_notifications_as_read(
 
 
 # ============================================================
-# COMPLAINT HISTORY FUNCTIONS
+# 6. ADD COMPLAINT HISTORY
 # ============================================================
 
 def add_complaint_history(
     db: Session,
     complaint_id: int,
     changed_by: int,
-    old_status: str,
+    previous_status: str,
     new_status: str,
     remarks: str = None
 ):
-    """
-    Record a complaint status change in its history.
-    """
-
     if not complaint_id:
         raise ValueError("Complaint ID is required.")
 
-    if not changed_by:
-        raise ValueError("User ID is required.")
+    if not new_status:
+        raise ValueError("New status is required.")
 
     history = ComplaintHistory(
         complaint_id=complaint_id,
         changed_by=changed_by,
-        old_status=old_status,
+        previous_status=previous_status,
         new_status=new_status,
         remarks=remarks,
         created_at=datetime.utcnow()
@@ -174,14 +167,14 @@ def add_complaint_history(
     return history
 
 
+# ============================================================
+# 7. GET COMPLAINT HISTORY
+# ============================================================
+
 def get_complaint_history(
     db: Session,
     complaint_id: int
 ):
-    """
-    Get the complete history of a complaint.
-    """
-
     return (
         db.query(ComplaintHistory)
         .filter(
@@ -193,46 +186,38 @@ def get_complaint_history(
 
 
 # ============================================================
-# COMPLAINT UPDATE NOTIFICATIONS
+# 8. NOTIFY CITIZEN ABOUT STATUS UPDATE
 # ============================================================
 
 def notify_complaint_status_update(
     db: Session,
     citizen_id: int,
     complaint_id: int,
-    old_status: str,
+    previous_status: str,
     new_status: str
 ):
-    """
-    Notify a citizen when their complaint status changes.
-    """
-
-    title = "Complaint Status Updated"
-
-    message = (
-        f"Your complaint #{complaint_id} status "
-        f"has changed from {old_status} to {new_status}."
-    )
-
     return create_notification(
         db=db,
         user_id=citizen_id,
-        title=title,
-        message=message,
+        title="Complaint Status Updated",
+        message=(
+            f"Your complaint #{complaint_id} status "
+            f"has changed from {previous_status} to {new_status}."
+        ),
         complaint_id=complaint_id,
         notification_type="status_update"
     )
 
+
+# ============================================================
+# 9. NOTIFY OFFICER ABOUT ASSIGNMENT
+# ============================================================
 
 def notify_complaint_assigned(
     db: Session,
     officer_id: int,
     complaint_id: int
 ):
-    """
-    Notify an officer when a complaint is assigned to them.
-    """
-
     return create_notification(
         db=db,
         user_id=officer_id,
@@ -246,15 +231,15 @@ def notify_complaint_assigned(
     )
 
 
+# ============================================================
+# 10. NOTIFY CITIZEN ABOUT SUBMISSION
+# ============================================================
+
 def notify_complaint_submitted(
     db: Session,
     citizen_id: int,
     complaint_id: int
 ):
-    """
-    Notify a citizen after successfully submitting a complaint.
-    """
-
     return create_notification(
         db=db,
         user_id=citizen_id,
