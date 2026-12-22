@@ -17,3 +17,4 @@ pandas
 folium
 httpx
 pytest
+deep-translator

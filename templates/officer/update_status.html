@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}Update Complaint - SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Update Complaint</h1>
+            <p>Update the progress of complaint #{{ complaint.id }}.</p>
+        </div>
+
+        <a
+            href="/officer/complaint/{{ complaint.id }}"
+            class="btn btn-secondary"
+        >
+            Back to Details
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <h2>{{ complaint.title }}</h2>
+
+        <p>{{ complaint.description }}</p>
+
+        <div class="current-status">
+            <strong>Current Status:</strong>
+
+            <span class="status-badge status-{{ complaint.status }}">
+                {{ complaint.status.replace("_", " ")|title }}
+            </span>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form
+            method="POST"
+            action="/officer/complaint/{{ complaint.id }}/update"
+            id="officerStatusForm"
+        >
+
+            <input
+                type="hidden"
+                name="token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="form-group">
+
+                <label for="status">Update Complaint Status</label>
+
+                <select
+                    name="status"
+                    id="status"
+                    required
+                >
+
+                    <option value="pending"
+                        {% if complaint.status == "pending" %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="in_progress"
+                        {% if complaint.status == "in_progress" %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="resolved"
+                        {% if complaint.status == "resolved" %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="remarks">Officer Remarks</label>
+
+                <textarea
+                    name="remarks"
+                    id="remarks"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Enter progress details or resolution remarks..."
+                ></textarea>
+
+                <small>Maximum 2000 characters.</small>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Update
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

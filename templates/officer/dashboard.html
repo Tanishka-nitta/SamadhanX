@@ -1,0 +1,110 @@
+
+{% extends "base.html" %}
+
+{% block title %}Officer Dashboard - SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Officer Dashboard</h1>
+            <p>Welcome, {{ officer.name }}. Manage your assigned citizen complaints here.</p>
+        </div>
+
+        <a href="/officer/assigned-complaints" class="btn btn-primary">
+            View All Complaints
+        </a>
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Assigned</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p>{{ pending }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <p>{{ in_progress }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <p>{{ resolved }}</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-section">
+
+        <h2>Recently Assigned Complaints</h2>
+
+        {% if complaints %}
+
+        <div class="table-responsive">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Title</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+                        <td>#{{ complaint.id }}</td>
+
+                        <td>{{ complaint.title }}</td>
+
+                        <td>{{ complaint.location }}</td>
+
+                        <td>
+                            <span class="status-badge status-{{ complaint.status }}">
+                                {{ complaint.status.replace("_", " ")|title }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="/officer/complaint/{{ complaint.id }}">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No complaints assigned yet</h3>
+            <p>Newly assigned complaints will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

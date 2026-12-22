@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Complaint Details - SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Complaint #{{ complaint.id }}</h1>
+            <p>Review the complaint submitted by the citizen.</p>
+        </div>
+
+        <a href="/officer/assigned-complaints" class="btn btn-secondary">
+            Back to Complaints
+        </a>
+    </div>
+
+    <div class="detail-card">
+
+        <div class="detail-row">
+            <strong>Complaint Title</strong>
+            <span>{{ complaint.title }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Description</strong>
+            <span>{{ complaint.description }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Location</strong>
+            <span>{{ complaint.location }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Category</strong>
+            <span>{{ complaint.category|default("Not classified", true) }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Priority</strong>
+            <span>{{ complaint.priority|default("Not assigned", true)|title }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Status</strong>
+            <span class="status-badge status-{{ complaint.status }}">
+                {{ complaint.status.replace("_", " ")|title }}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Date Submitted</strong>
+            <span>
+                {% if complaint.created_at %}
+                    {{ complaint.created_at.strftime("%d-%m-%Y %I:%M %p") }}
+                {% else %}
+                    Not available
+                {% endif %}
+            </span>
+        </div>
+
+        {% if complaint.officer_remarks is defined and complaint.officer_remarks %}
+
+        <div class="detail-row">
+            <strong>Officer Remarks</strong>
+            <span>{{ complaint.officer_remarks }}</span>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="detail-actions">
+
+        <a
+            href="/officer/complaint/{{ complaint.id }}/update"
+            class="btn btn-primary"
+        >
+            Update Complaint Status
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
