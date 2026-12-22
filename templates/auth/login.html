@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Login | SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="auth-container">
+
+            <div class="auth-heading text-center">
+
+                <div class="auth-icon">🔐</div>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Login to your SAMADHANX account
+                    to access your services.
+                </p>
+
+            </div>
+
+
+            {% if error %}
+
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST" action="/login">
+
+                <div class="mb-3">
+
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-saffron w-100 auth-submit-button"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <div class="auth-switch text-center">
+
+                <p>
+                    Don't have an account?
+                    <a href="/register">Register here</a>
+                </p>
+
+            </div>
+
+
+            <div class="auth-note">
+
+                <p>
+                    Citizens, regional officers and administrators
+                    can access their respective accounts here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

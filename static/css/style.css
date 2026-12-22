@@ -590,3 +590,124 @@ body {
     line-height: 1.7;
     margin-bottom: 0;
 }
+/* =========================================
+   SAMADHANX AUTHENTICATION DESIGN
+========================================= */
+
+.auth-section {
+    min-height: 75vh;
+    padding: 60px 15px;
+    background: #f4f7fb;
+    display: flex;
+    align-items: center;
+}
+
+.auth-container {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(18, 52, 90, 0.08);
+}
+
+.auth-heading {
+    margin-bottom: 30px;
+}
+
+.auth-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf0f7;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.auth-heading h2 {
+    color: #12345a;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    color: #69788a;
+    line-height: 1.6;
+}
+
+.auth-container .form-label {
+    color: #12345a;
+    font-weight: 600;
+}
+
+.auth-container .form-control {
+    min-height: 46px;
+    border: 1px solid #dce3eb;
+}
+
+.auth-container .form-control:focus {
+    border-color: #12345a;
+    box-shadow: 0 0 0 0.15rem rgba(18, 52, 90, 0.12);
+}
+
+.auth-submit-button {
+    min-height: 48px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.auth-switch {
+    margin-top: 25px;
+}
+
+.auth-switch p {
+    color: #69788a;
+}
+
+.auth-switch a {
+    color: #12345a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: #e58b13;
+}
+
+.auth-note {
+    background: #f4f7fb;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.auth-note p {
+    color: #69788a;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* AUTHENTICATION RESPONSIVENESS */
+
+@media (max-width: 576px) {
+
+    .auth-section {
+        padding: 35px 12px;
+    }
+
+    .auth-container {
+        padding: 24px 18px;
+    }
+
+    .auth-heading h2 {
+        font-size: 25px;
+    }
+
+}
