@@ -172,3 +172,421 @@ body {
     border-color: #60748c;
     margin-top: 30px;
 }
+/* =====================================
+   SAMADHANX PUBLIC WEBSITE DESIGN
+===================================== */
+
+/* HERO SECTION */
+
+.hero-section {
+    background: linear-gradient(
+        120deg,
+        #092442,
+        #12345a
+    );
+    color: white;
+    padding: 85px 0;
+    overflow: hidden;
+}
+
+.hero-label,
+.section-label {
+    display: inline-block;
+    color: #e58b13;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-title span {
+    display: block;
+    color: #f29b26;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #dce6f2;
+    max-width: 650px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.hero-trust {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #dce6f2;
+    font-size: 13px;
+}
+
+.hero-info-card {
+    background: white;
+    color: #253449;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.hero-card-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero-info-card h3 {
+    color: #12345a;
+    font-weight: 700;
+}
+
+.hero-info-card p {
+    color: #69788a;
+    line-height: 1.7;
+}
+
+.hero-card-point {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.hero-card-point > span {
+    background: #f29b26;
+    color: #092442;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.hero-card-point strong,
+.hero-card-point small {
+    display: block;
+}
+
+.hero-card-point small {
+    color: #69788a;
+    margin-top: 4px;
+}
+
+
+/* NOTICE */
+
+.notice-strip {
+    background: #fff2dc;
+    border-bottom: 1px solid #f2d6a6;
+    padding: 17px 0;
+}
+
+.notice-content {
+    color: #604414;
+    line-height: 1.6;
+}
+
+
+/* FEATURE CARDS */
+
+.feature-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #dce3eb;
+    padding: 28px 22px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(18,52,90,0.10);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h5 {
+    color: #12345a;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #69788a;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* PROCESS SECTION */
+
+.home-process-section {
+    background: #eaf0f7;
+    padding: 65px 0;
+}
+
+.process-card {
+    background: white;
+    height: 100%;
+    padding: 28px;
+    border-radius: 12px;
+    border-top: 4px solid #f29b26;
+}
+
+.process-number {
+    color: #f29b26;
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.process-card h4 {
+    color: #12345a;
+    font-weight: 700;
+}
+
+.process-card p {
+    color: #69788a;
+    line-height: 1.7;
+}
+
+
+/* CTA SECTION */
+
+.cta-section {
+    background: #12345a;
+    color: white;
+    padding: 65px 15px;
+}
+
+.cta-section h2 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    color: #dce6f2;
+    margin-bottom: 25px;
+}
+
+.btn-primary-custom {
+    background: #12345a;
+    color: white;
+    border: 1px solid #12345a;
+    padding: 11px 22px;
+    font-weight: 600;
+}
+
+.btn-primary-custom:hover {
+    background: #092442;
+    color: white;
+}
+
+
+/* INNER PAGE BANNER */
+
+.inner-page-banner {
+    background: linear-gradient(120deg, #092442, #12345a);
+    color: white;
+    padding: 65px 0;
+}
+
+.inner-page-banner h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.inner-page-banner p {
+    color: #dce6f2;
+    font-size: 17px;
+}
+
+
+/* ABOUT PAGE */
+
+.about-highlight-card {
+    background: #12345a;
+    color: white;
+    padding: 45px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.about-symbol {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.about-highlight-card h3 {
+    font-weight: 700;
+}
+
+.about-highlight-card p {
+    color: #dce6f2;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.about-values-section {
+    background: #eaf0f7;
+    padding: 65px 0;
+}
+
+
+/* HOW IT WORKS PAGE */
+
+.journey-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.journey-step {
+    display: flex;
+    gap: 25px;
+    position: relative;
+    padding-bottom: 35px;
+}
+
+.journey-number {
+    min-width: 55px;
+    height: 55px;
+    background: #f29b26;
+    color: #092442;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.journey-content {
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 22px;
+    flex: 1;
+}
+
+.journey-content h4 {
+    color: #12345a;
+    font-weight: 700;
+}
+
+.journey-content p {
+    color: #69788a;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.info-highlight-section {
+    background: #eaf0f7;
+    padding: 55px 0;
+}
+
+.info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    height: 100%;
+    border-left: 4px solid #f29b26;
+}
+
+.info-card h4 {
+    color: #12345a;
+    font-weight: 700;
+}
+
+.info-card p {
+    color: #69788a;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+
+/* CONTACT PAGE */
+
+.contact-info-card,
+.contact-form-card {
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 28px;
+    height: 100%;
+}
+
+.contact-info-card h3,
+.contact-form-card h3 {
+    color: #12345a;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.contact-info-card > p {
+    color: #69788a;
+    line-height: 1.7;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.contact-icon {
+    background: #eaf0f7;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 22px;
+}
+
+.contact-item h6 {
+    color: #12345a;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: #69788a;
+    margin: 0;
+}
+
+.prototype-notice {
+    background: #fff2dc;
+    padding: 15px;
+    border-radius: 8px;
+    color: #604414;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.faq-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #dce3eb;
+}
+
+.faq-item h5 {
+    color: #12345a;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.faq-item p {
+    color: #69788a;
+    line-height: 1.7;
+    margin-bottom: 0;
+}

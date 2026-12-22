@@ -30,3 +30,81 @@
     }
 
 }
+/* SAMADHANX PUBLIC WEBSITE RESPONSIVENESS */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding: 60px 0;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-info-card {
+        max-width: 600px;
+        margin: auto;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-trust {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-info-card {
+        padding: 22px;
+    }
+
+    .inner-page-banner {
+        padding: 45px 15px;
+    }
+
+    .inner-page-banner h1 {
+        font-size: 32px;
+    }
+
+    .journey-step {
+        gap: 12px;
+    }
+
+    .journey-number {
+        min-width: 42px;
+        height: 42px;
+        font-size: 14px;
+    }
+
+    .journey-content {
+        padding: 16px;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+        padding: 20px;
+    }
+
+}
