@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}Complaint Details | SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="content-section">
+
+    <div class="container">
+
+        <a href="/citizen/my-complaints"
+           class="btn btn-outline-primary mb-4">
+
+            Back to My Complaints
+
+        </a>
+
+
+        <div class="common-card mb-4">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h2 class="page-heading">
+                        Complaint Details
+                    </h2>
+
+                    <p class="text-muted">
+
+                        Complaint ID: SX-{{ complaint.id }}
+
+                    </p>
+
+                </div>
+
+                <span class="status-badge
+                    status-{{ complaint.status }}">
+
+                    {{ complaint.status
+                       | replace("_", " ")
+                       | title }}
+
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <h6 class="detail-label">Problem Title</h6>
+
+                    <p>{{ complaint.title }}</p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h6 class="detail-label">Location</h6>
+
+                    <p>{{ complaint.location }}</p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h6 class="detail-label">Submitted On</h6>
+
+                    <p>
+
+                        {% if complaint.created_at %}
+
+                            {{ complaint.created_at.strftime("%d %B %Y") }}
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h6 class="detail-label">Current Status</h6>
+
+                    <p>
+
+                        {{ complaint.status
+                           | replace("_", " ")
+                           | title }}
+
+                    </p>
+
+                </div>
+
+                <div class="col-12">
+
+                    <h6 class="detail-label">
+                        Problem Description
+                    </h6>
+
+                    <div class="description-box">
+
+                        {{ complaint.description }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLAINT PROGRESS -->
+
+        <div class="common-card mb-4">
+
+            <h4 class="page-heading">
+                Complaint Progress
+            </h4>
+
+            <div class="complaint-timeline">
+
+                <div class="timeline-item completed">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <h6>Complaint Submitted</h6>
+
+                        <p>Your complaint has been received.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item
+                    {% if complaint.status in
+                    ['in_progress', 'resolved', 'closed', 'reopened'] %}
+                        completed
+                    {% endif %}">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <h6>Complaint Under Review</h6>
+
+                        <p>
+                            Your complaint is waiting for or receiving action.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item
+                    {% if complaint.status in ['resolved', 'closed'] %}
+                        completed
+                    {% endif %}">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <h6>Resolution Provided</h6>
+
+                        <p>
+                            The responsible officer marks the complaint as resolved.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item
+                    {% if complaint.status == 'closed' %}
+                        completed
+                    {% endif %}">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <h6>Citizen Confirmation</h6>
+
+                        <p>
+                            The citizen confirms whether the problem is solved.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESOLUTION CONFIRMATION -->
+
+        {% if complaint.status == "resolved" %}
+
+        <div class="common-card mb-4">
+
+            <h4 class="page-heading">
+                Has Your Problem Been Solved?
+            </h4>
+
+            <p>
+                Confirm the resolution only if your actual
+                problem has been addressed.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <form method="POST"
+                      action="/citizen/complaint/{{ complaint.id }}/confirm">
+
+                    <input type="hidden"
+                           name="token"
+                           value="{{ csrf_token }}">
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        Yes, My Problem Is Solved
+
+                    </button>
+
+                </form>
+
+                <form method="POST"
+                      action="/citizen/complaint/{{ complaint.id }}/reopen">
+
+                    <input type="hidden"
+                           name="token"
+                           value="{{ csrf_token }}">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger reopen-button">
+
+                        No, Request Further Action
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% elif complaint.status == "closed" %}
+
+        <div class="alert alert-success">
+
+            You have confirmed that this complaint is resolved.
+
+        </div>
+
+        <form method="POST"
+              action="/citizen/complaint/{{ complaint.id }}/reopen">
+
+            <input type="hidden"
+                   name="token"
+                   value="{{ csrf_token }}">
+
+            <button type="submit"
+                    class="btn btn-outline-danger reopen-button">
+
+                Reopen Complaint
+
+            </button>
+
+        </form>
+
+        {% elif complaint.status == "reopened" %}
+
+        <div class="alert alert-warning">
+
+            Your complaint has been reopened for further review.
+            Your original complaint ID remains unchanged.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

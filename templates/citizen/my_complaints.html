@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}My Complaints | SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="content-section">
+
+    <div class="container">
+
+        <a href="/citizen/dashboard"
+           class="btn btn-outline-primary mb-4">
+
+            Back to Dashboard
+
+        </a>
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h2 class="page-heading">
+                    My Complaints
+                </h2>
+
+                <p class="section-subtitle">
+                    View and track your submitted complaints.
+                </p>
+
+            </div>
+
+            <a href="/citizen/submit-complaint"
+               class="btn btn-saffron">
+
+                + New Complaint
+
+            </a>
+
+        </div>
+
+
+        <div class="common-card mb-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-8">
+
+                    <label for="complaintSearch"
+                           class="form-label">
+
+                        Search Complaints
+
+                    </label>
+
+                    <input type="search"
+                           id="complaintSearch"
+                           class="form-control"
+                           placeholder="Search by complaint ID or problem title">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="statusFilter"
+                           class="form-label">
+
+                        Filter by Status
+
+                    </label>
+
+                    <select id="statusFilter"
+                            class="form-select">
+
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                        <option value="reopened">Reopened</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="common-card">
+
+            {% if complaints %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Problem Title</th>
+                            <th>Location</th>
+                            <th>Submitted On</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="complaintTable">
+
+                        {% for complaint in complaints %}
+
+                        <tr class="complaint-row"
+                            data-status="{{ complaint.status }}">
+
+                            <td>SX-{{ complaint.id }}</td>
+
+                            <td>{{ complaint.title }}</td>
+
+                            <td>{{ complaint.location }}</td>
+
+                            <td>
+
+                                {% if complaint.created_at %}
+
+                                    {{ complaint.created_at.strftime("%d %b %Y") }}
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <span class="status-badge
+                                    status-{{ complaint.status }}">
+
+                                    {{ complaint.status
+                                       | replace("_", " ")
+                                       | title }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a href="/citizen/complaint/{{ complaint.id }}"
+                                   class="btn btn-sm btn-primary-custom">
+
+                                    View Details
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noResults"
+               class="text-center text-muted mt-3"
+               hidden>
+
+                No matching complaints found.
+
+            </p>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h4>No Complaints Found</h4>
+
+                <p>
+                    You have not submitted any complaints yet.
+                </p>
+
+                <a href="/citizen/submit-complaint"
+                   class="btn btn-saffron">
+
+                    Submit Your First Complaint
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', path='js/citizen.js') }}"></script>
+
+{% endblock %}

@@ -711,3 +711,314 @@ body {
     }
 
 }
+/* =========================================
+   SAMADHANX CITIZEN DASHBOARD
+========================================= */
+
+.citizen-layout {
+    min-height: 80vh;
+}
+
+.citizen-sidebar {
+    background: #092442;
+    color: white;
+    padding: 30px 15px;
+    min-height: 80vh;
+}
+
+.citizen-sidebar h5 {
+    padding: 12px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    border-bottom: 1px solid #496078;
+}
+
+.citizen-sidebar a {
+    display: block;
+    color: #dce6f2;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.citizen-sidebar a:hover,
+.citizen-sidebar a.active {
+    background: #f29b26;
+    color: #092442;
+    font-weight: 600;
+}
+
+.citizen-main {
+    padding: 30px;
+    background: #f4f7fb;
+}
+
+.dashboard-welcome {
+    background: linear-gradient(
+        120deg,
+        #092442,
+        #12345a
+    );
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.dashboard-welcome h2 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome p {
+    color: #dce6f2;
+    margin-bottom: 20px;
+}
+
+
+/* STATISTICS CARDS */
+
+.stat-card {
+    background: white;
+    border: 1px solid #dce3eb;
+    border-left: 5px solid #12345a;
+    border-radius: 10px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(18,52,90,0.05);
+}
+
+.stat-card span {
+    color: #69788a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    color: #12345a;
+    font-size: 35px;
+    font-weight: 800;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+.stat-pending {
+    border-left-color: #f29b26;
+}
+
+.stat-progress {
+    border-left-color: #0d6efd;
+}
+
+.stat-resolved {
+    border-left-color: #198754;
+}
+
+
+/* COMPLAINT FORM */
+
+.complaint-form-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.complaint-form-container .form-label {
+    color: #12345a;
+}
+
+.complaint-form-container textarea {
+    resize: vertical;
+}
+
+
+/* TABLES */
+
+.table thead th {
+    background: #12345a;
+    color: white;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 14px;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background: #f4f7fb;
+}
+
+
+/* COMPLAINT STATUS */
+
+.status-in_progress {
+    background: #dcecff;
+    color: #15549b;
+}
+
+.status-closed {
+    background: #d9f3e4;
+    color: #17683a;
+}
+
+.status-reopened {
+    background: #ffe3dc;
+    color: #a62b18;
+}
+
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-state h4,
+.empty-state h5 {
+    color: #12345a;
+    font-weight: 700;
+}
+
+.empty-state p {
+    color: #69788a;
+}
+
+
+/* COMPLAINT DETAILS */
+
+.detail-label {
+    color: #12345a;
+    font-weight: 700;
+}
+
+.description-box {
+    background: #f4f7fb;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* COMPLAINT TIMELINE */
+
+.complaint-timeline {
+    padding: 20px 10px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    padding-bottom: 30px;
+    color: #69788a;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 20px;
+    bottom: 0;
+    width: 2px;
+    background: #dce3eb;
+}
+
+.timeline-dot {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    background: #dce3eb;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item.completed .timeline-dot {
+    background: #198754;
+}
+
+.timeline-item.completed h6 {
+    color: #17683a;
+}
+
+.timeline-item h6 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.timeline-item p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* CITIZEN PROFILE */
+
+.profile-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    background: #12345a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 35px;
+    font-weight: 700;
+    margin: auto;
+}
+
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 991px) {
+
+    .citizen-sidebar {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .citizen-sidebar a {
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .citizen-main {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .citizen-main {
+        padding: 15px;
+    }
+
+    .dashboard-welcome {
+        padding: 20px;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 23px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 28px;
+    }
+
+}

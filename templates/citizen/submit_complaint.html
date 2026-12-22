@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Report a Problem | SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="content-section">
+
+    <div class="container">
+
+        <a href="/citizen/dashboard"
+           class="btn btn-outline-primary mb-4">
+
+            Back to Dashboard
+
+        </a>
+
+        <div class="complaint-form-container common-card">
+
+            <h2 class="page-heading">
+                Report a Public Problem
+            </h2>
+
+            <p class="section-subtitle">
+                Please provide accurate details about your problem.
+            </p>
+
+            <div class="alert alert-info">
+
+                You can describe your problem in English,
+                Telugu, Hindi or another language.
+
+            </div>
+
+            {% if error %}
+
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST"
+                  action="/citizen/submit-complaint"
+                  id="complaintForm">
+
+                <input type="hidden"
+                       name="token"
+                       value="{{ csrf_token }}">
+
+
+                <!-- COMPLAINT TITLE -->
+
+                <div class="mb-4">
+
+                    <label for="title" class="form-label fw-bold">
+
+                        Problem Title *
+
+                    </label>
+
+                    <input type="text"
+                           id="title"
+                           name="title"
+                           class="form-control"
+                           placeholder="Example: Streetlights are not working"
+                           minlength="5"
+                           maxlength="150"
+                           required>
+
+                </div>
+
+
+                <!-- COMPLAINT DESCRIPTION -->
+
+                <div class="mb-4">
+
+                    <label for="description"
+                           class="form-label fw-bold">
+
+                        Describe Your Problem *
+
+                    </label>
+
+                    <textarea id="description"
+                              name="description"
+                              class="form-control"
+                              rows="7"
+                              minlength="10"
+                              maxlength="5000"
+                              placeholder="Explain the problem in your preferred language..."
+                              required></textarea>
+
+                    <div class="d-flex justify-content-between mt-2">
+
+                        <small class="text-muted">
+
+                            Include relevant details about the problem.
+
+                        </small>
+
+                        <small id="characterCount"
+                               class="text-muted">
+
+                            0 / 5000
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="mb-4">
+
+                    <label for="location"
+                           class="form-label fw-bold">
+
+                        Problem Location *
+
+                    </label>
+
+                    <input type="text"
+                           id="location"
+                           name="location"
+                           class="form-control"
+                           placeholder="Area, street, village or city"
+                           minlength="3"
+                           maxlength="250"
+                           required>
+
+                    <small class="text-muted">
+
+                        Enter the location where the problem occurred.
+
+                    </small>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div class="alert alert-warning">
+
+                    Please do not include passwords,
+                    bank details or unnecessary personal information.
+
+                </div>
+
+
+                <div class="form-check mb-4">
+
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="confirmation"
+                           required>
+
+                    <label for="confirmation"
+                           class="form-check-label">
+
+                        I confirm that the information provided
+                        is accurate to the best of my knowledge.
+
+                    </label>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                        id="submitButton"
+                        class="btn btn-saffron btn-lg w-100">
+
+                    Submit Complaint
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', path='js/citizen.js') }}"></script>
+
+{% endblock %}

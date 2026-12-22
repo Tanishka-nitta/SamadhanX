@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Citizen Dashboard | SAMADHANX{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid citizen-layout">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+
+        <aside class="col-lg-3 col-xl-2 citizen-sidebar">
+
+            <h5>Citizen Services</h5>
+
+            <a href="/citizen/dashboard" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="/citizen/submit-complaint">
+                📝 Report a Problem
+            </a>
+
+            <a href="/citizen/my-complaints">
+                📋 My Complaints
+            </a>
+
+            <a href="/citizen/profile">
+                👤 My Profile
+            </a>
+
+            <a href="/logout">
+                🚪 Logout
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <div class="col-lg-9 col-xl-10 citizen-main">
+
+            <div class="dashboard-welcome">
+
+                <h2>Welcome, {{ user.name }}</h2>
+
+                <p>
+                    Report public problems and follow their progress.
+                </p>
+
+                <a href="/citizen/submit-complaint"
+                   class="btn btn-saffron">
+
+                    + Report a New Problem
+
+                </a>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="row g-4 my-3">
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <span>📋 Total Complaints</span>
+
+                        <h2>{{ total }}</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card stat-pending">
+
+                        <span>⏳ Pending</span>
+
+                        <h2>{{ pending }}</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card stat-progress">
+
+                        <span>🔄 In Progress</span>
+
+                        <h2>{{ in_progress }}</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card stat-resolved">
+
+                        <span>✓ Resolved</span>
+
+                        <h2>{{ resolved }}</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK SERVICES -->
+
+            <h4 class="page-heading mt-4">
+                Quick Services
+            </h4>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-4">
+
+                    <div class="common-card h-100">
+
+                        <h5>📝 Report a Problem</h5>
+
+                        <p>
+                            Tell us about an issue in your community.
+                        </p>
+
+                        <a href="/citizen/submit-complaint"
+                           class="btn btn-primary-custom">
+
+                            Submit Complaint
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="common-card h-100">
+
+                        <h5>🔍 Track Complaints</h5>
+
+                        <p>
+                            Check the progress of your complaints.
+                        </p>
+
+                        <a href="/citizen/my-complaints"
+                           class="btn btn-primary-custom">
+
+                            View Complaints
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="common-card h-100">
+
+                        <h5>👤 My Profile</h5>
+
+                        <p>
+                            View and update your account details.
+                        </p>
+
+                        <a href="/citizen/profile"
+                           class="btn btn-primary-custom">
+
+                            View Profile
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT COMPLAINTS -->
+
+            <div class="common-card">
+
+                <div class="d-flex justify-content-between
+                            align-items-center flex-wrap mb-3">
+
+                    <h4 class="page-heading">
+                        Recent Complaints
+                    </h4>
+
+                    <a href="/citizen/my-complaints">
+                        View All
+                    </a>
+
+                </div>
+
+                {% if complaints %}
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Problem</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for complaint in complaints %}
+
+                            <tr>
+
+                                <td>
+                                    SX-{{ complaint.id }}
+                                </td>
+
+                                <td>
+                                    {{ complaint.title }}
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge
+                                        status-{{ complaint.status }}">
+
+                                        {{ complaint.status
+                                           | replace("_", " ")
+                                           | title }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <a href="/citizen/complaint/{{ complaint.id }}"
+                                       class="btn btn-sm btn-outline-primary">
+
+                                        View
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <h5>No complaints yet</h5>
+
+                    <p>
+                        Your submitted complaints will appear here.
+                    </p>
+
+                    <a href="/citizen/submit-complaint"
+                       class="btn btn-saffron">
+
+                        Report a Problem
+
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

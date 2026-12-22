@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | SAMADHANX{% endblock %}
+
+{% block content %}
+
+<section class="content-section">
+
+    <div class="container">
+
+        <a href="/citizen/dashboard"
+           class="btn btn-outline-primary mb-4">
+
+            Back to Dashboard
+
+        </a>
+
+        <div class="profile-container common-card">
+
+            <div class="text-center mb-4">
+
+                <div class="profile-avatar">
+
+                    {{ user.name[0] | upper }}
+
+                </div>
+
+                <h2 class="page-heading mt-3">
+
+                    {{ user.name }}
+
+                </h2>
+
+                <p class="text-muted">
+                    Citizen Account
+                </p>
+
+            </div>
+
+
+            {% if success %}
+
+            <div class="alert alert-success">
+
+                {{ success }}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if error %}
+
+            <div class="alert alert-danger">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST" action="/citizen/profile">
+
+                <input type="hidden"
+                       name="token"
+                       value="{{ csrf_token }}">
+
+
+                <div class="mb-3">
+
+                    <label for="name"
+                           class="form-label fw-bold">
+
+                        Full Name
+
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           class="form-control"
+                           value="{{ user.name }}"
+                           minlength="2"
+                           maxlength="150"
+                           required>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="email"
+                           class="form-label fw-bold">
+
+                        Email Address
+
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           class="form-control"
+                           value="{{ user.email }}"
+                           readonly>
+
+                    <small class="text-muted">
+
+                        Your registered email cannot be changed here.
+
+                    </small>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="phone"
+                           class="form-label fw-bold">
+
+                        Mobile Number
+
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           class="form-control"
+                           value="{{ user.phone or '' }}"
+                           maxlength="20">
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label for="role"
+                           class="form-label fw-bold">
+
+                        Account Type
+
+                    </label>
+
+                    <input type="text"
+                           id="role"
+                           class="form-control"
+                           value="Citizen"
+                           readonly>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-saffron w-100">
+
+                    Save Changes
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
