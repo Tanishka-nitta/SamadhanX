@@ -1,0 +1,174 @@
+:root {
+    --navy: #12345a;
+    --navy-dark: #092442;
+    --saffron: #f29b26;
+    --white: #ffffff;
+    --light-bg: #f4f7fb;
+    --text: #253449;
+    --muted: #69788a;
+    --border: #dce3eb;
+    --success: #198754;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* NAVIGATION BAR */
+
+.main-navbar {
+    background: var(--navy);
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 0.5px;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--saffron);
+    color: var(--navy-dark);
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    margin-right: 7px;
+}
+
+.navbar .nav-link {
+    color: white;
+    margin: 0 7px;
+}
+
+.navbar .nav-link:hover {
+    color: var(--saffron);
+}
+
+/* BUTTONS */
+
+.btn-saffron {
+    background: var(--saffron);
+    color: var(--navy-dark);
+    border: 1px solid var(--saffron);
+    font-weight: 600;
+}
+
+.btn-saffron:hover {
+    background: #e58b13;
+    color: var(--navy-dark);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    min-height: 65vh;
+}
+
+.page-heading {
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+}
+
+.content-section {
+    padding: 45px 0;
+}
+
+/* CARDS */
+
+.common-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(20, 40, 70, 0.05);
+}
+
+/* FORMS */
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-radius: 7px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 0.15rem rgba(18, 52, 90, 0.12);
+}
+
+/* COMPLAINT STATUS */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff0d5;
+    color: #9b6200;
+}
+
+.status-progress {
+    background: #dcecff;
+    color: #15549b;
+}
+
+.status-resolved {
+    background: #d9f3e4;
+    color: #17683a;
+}
+
+/* FOOTER */
+
+.main-footer {
+    background: var(--navy-dark);
+    color: white;
+    padding: 45px 0 20px;
+    margin-top: 50px;
+}
+
+.main-footer h5 {
+    margin-bottom: 15px;
+}
+
+.main-footer a {
+    display: block;
+    color: #dce6f2;
+    text-decoration: none;
+    margin-bottom: 9px;
+}
+
+.main-footer a:hover {
+    color: var(--saffron);
+}
+
+.footer-description {
+    color: #c4d0df;
+    line-height: 1.7;
+}
+
+.main-footer hr {
+    border-color: #60748c;
+    margin-top: 30px;
+}

@@ -1,0 +1,32 @@
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 15px;
+        align-items: stretch !important;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 5px 0 !important;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .content-section {
+        padding: 25px 0;
+    }
+
+    .common-card {
+        padding: 17px;
+    }
+
+    .main-footer {
+        text-align: center;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+}
